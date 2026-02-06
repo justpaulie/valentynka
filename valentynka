@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro tebe ❤️</title>
+
+<style>
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #fce4ec;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    max-width: 90%;
+}
+
+.gif-image {
+    width: 220px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: #d81b60;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    position: relative;
+    width: 260px;
+    height: 80px;
+    margin: 0 auto;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+#yesBtn {
+    background: #e91e63;
+    color: white;
+    animation: pulse 1.5s infinite;
+}
+
+#noBtn {
+    background: #e0e0e0;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    50% { transform: translateX(4px); }
+    75% { transform: translateX(-4px); }
+    100% { transform: translateX(0); }
+}
+
+#successMessage {
+    display: none;
+}
+
+.heart {
+    position: fixed;
+    font-size: 24px;
+    animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-600px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="questionSection">
+    <img src="https://media1.tenor.com/m/Mkha8cVe3eQAAAAC/aibui2k4.gif" class="gif-image">
+
+    <h1>Agátko, budeš moje Valentýnka? 🥰</h1>
+
+    <div class="buttons" id="btnArea">
+        <button id="yesBtn">Ano</button>
+        <button id="noBtn">Ne</button>
+    </div>
+</div>
+
+<div id="successMessage">
+    <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" class="gif-image">
+    <h1>Jupííííííí, věděl jsem tooo!!! ❤️🥳</h1>
+</div>
+
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const area = document.getElementById("btnArea");
+const question = document.getElementById("questionSection");
+const success = document.getElementById("successMessage");
+
+let speed = 250;
+let scale = 1;
+let activated = false;
+
+function moveNo() {
+
+    // při prvním úhybu přepneme na absolute BEZ SKOKU
+    if (!activated) {
+        const btnRect = noBtn.getBoundingClientRect();
+        const areaRect = area.getBoundingClientRect();
+
+        noBtn.style.position = "absolute";
+        noBtn.style.left = (btnRect.left - areaRect.left) + "px";
+        noBtn.style.top = (btnRect.top - areaRect.top) + "px";
+
+        activated = true;
+    }
+
+    const maxX = area.clientWidth - noBtn.offsetWidth;
+    const maxY = area.clientHeight - noBtn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.transition = `all ${speed}ms`;
+    noBtn.style.left = `${x}px`;
+    noBtn.style.top = `${y}px`;
+
+    noBtn.style.animation = "shake 0.25s";
+    setTimeout(() => noBtn.style.animation = "", 250);
+
+    scale = Math.max(0.65, scale - 0.05);
+    noBtn.style.transform = `scale(${scale})`;
+
+    speed = Math.max(90, speed - 20);
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+yesBtn.addEventListener("click", () => {
+    question.style.display = "none";
+    success.style.display = "block";
+    launchHearts();
+    confetti();
+});
+
+function launchHearts() {
+    for (let i = 0; i < 30; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "0px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+    }
+}
+
+function confetti() {
+    for (let i = 0; i < 40; i++) {
+        const c = document.createElement("div");
+        c.style.position = "fixed";
+        c.style.width = "8px";
+        c.style.height = "8px";
+        c.style.background = `hsl(${Math.random()*360},100%,70%)`;
+        c.style.left = Math.random()*window.innerWidth + "px";
+        c.style.top = "-10px";
+        c.style.animation = `fall ${2 + Math.random()*2}s linear`;
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+    }
+}
+
+const style = document.createElement("style");
+style.innerHTML = `
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
